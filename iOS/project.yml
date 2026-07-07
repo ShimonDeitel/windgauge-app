@@ -1,0 +1,75 @@
+name: Windgauge
+options:
+  bundleIdPrefix: com.shimondeitel.windgauge
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: "W7Q885Q59C"
+    CODE_SIGN_STYLE: Automatic
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+targets:
+  Windgauge:
+    type: application
+    platform: iOS
+    sources:
+      - path: Windgauge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.windgauge
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_FILE: Windgauge/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: "YES"
+        GENERATE_INFOPLIST_FILE: "NO"
+  WindgaugeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: WindgaugeTests
+      - path: Windgauge.storekit
+    dependencies:
+      - target: Windgauge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.windgauge.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+  WindgaugeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: WindgaugeUITests
+    dependencies:
+      - target: Windgauge
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.shimondeitel.windgauge.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+schemes:
+  Windgauge:
+    build:
+      targets:
+        Windgauge: all
+        WindgaugeTests: [test]
+        WindgaugeUITests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Windgauge.storekit
+    test:
+      config: Debug
+      storeKitConfiguration: Windgauge.storekit
+      targets:
+        - WindgaugeTests
+        - WindgaugeUITests
+    archive:
+      config: Release
